@@ -10,10 +10,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Set RabbitMQ version to download
-ARG RABBITMQ_VERSION=4.3.5
+ARG RABBITMQ_VERSION=4.4.2
 
 # Download, verify, and extract the generic UNIX binary release
-ARG RABBITMQ_SHA256=0b961bc6ae544c6a3411e7f1616bc2eb2dc5cc4f70a03b2131a19f9e833dbd5e
+ARG RABBITMQ_SHA256=0760d7f6e6701efce0cd2dd54a74eb17676b82934247b46cf674137c98d99280
 RUN set -euo pipefail \
     && curl -fSL "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${RABBITMQ_VERSION}/rabbitmq-server-generic-unix-${RABBITMQ_VERSION}.tar.xz" -o /tmp/rabbitmq.tar.xz \
     && echo "${RABBITMQ_SHA256}  /tmp/rabbitmq.tar.xz" | sha256sum -c - \
@@ -131,7 +131,7 @@ RUN ln -s /bin/busybox /staging/bin/real_sh \
 FROM dhi.io/alpine-base:3.24
 
 LABEL maintainer="hmtanbir" \
-      version="4.3.5" \
+      version="4.4.2" \
       description="Hardened RabbitMQ server with shell access disabled"
 
 USER 0

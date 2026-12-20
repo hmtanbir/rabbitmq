@@ -10,11 +10,19 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     env:
       IMAGE_NAME: rabbitmq
-      IMAGE_TAG: 4.3.5
+      IMAGE_TAG: 4.4.2
       ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: 'true'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      # Guard: fail early if the pinned SHA256 does not match the pinned
+      # version's release tarball (the version/hash mismatch that broke builds).
+      - name: Verify pinned checksum
+        run: |
+          chmod +x .verify-version.sh .guard-test.sh
+          bash .guard-test.sh
+          bash .verify-version.sh
 
       - name: Set up QEMU
         uses: docker/setup-qemu-action@v3
@@ -33,8 +41,8 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
-          build-args: |
-            RABBITMQ_VERSION=${{ env.IMAGE_TAG }}
+          # No RABBITMQ_VERSION build-arg: the Dockerfile's pinned version +
+          # SHA256 are the single source of truth, validated by the guard step.
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
