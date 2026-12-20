@@ -13,7 +13,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 ARG RABBITMQ_VERSION=4.4.2
 
 # Download, verify, and extract the generic UNIX binary release
-ARG RABBITMQ_SHA256=881cbdd22231c3879e45a58d79a83d69c6604d0e291ff6dec2d9e7ab649b119e
+ARG RABBITMQ_SHA256=0760d7f6e6701efce0cd2dd54a74eb17676b82934247b46cf674137c98d99280
 RUN set -euo pipefail \
     && curl -fSL "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${RABBITMQ_VERSION}/rabbitmq-server-generic-unix-${RABBITMQ_VERSION}.tar.xz" -o /tmp/rabbitmq.tar.xz \
     && echo "${RABBITMQ_SHA256}  /tmp/rabbitmq.tar.xz" | sha256sum -c - \
